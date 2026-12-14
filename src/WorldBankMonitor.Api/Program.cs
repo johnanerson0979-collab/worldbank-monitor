@@ -1,23 +1,48 @@
-var builder = WebApplication.CreateBuilder(args);
+using Serilog;
+using WorldBankMonitor.Core.Datos;
 
-// Add services to the container.
+Log.Logger = new LoggerConfiguration()
+    .MinimumLevel.Information()
+    .MinimumLevel.Override("Microsoft.AspNetCore", Serilog.Events.LogEventLevel.Warning)
+    .WriteTo.Console()
+    .CreateLogger();
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-
-var app = builder.Build();
-
-// Configure the HTTP request pipeline.
-if (app.Environment.IsDevelopment())
+try
 {
-    app.MapOpenApi();
+    var builder = WebApplication.CreateBuilder(args);
+    builder.Host.UseSerilog();
+
+    builder.Services.AddControllers();
+    builder.Services.AddSingleton<ConexionMySql>();
+    builder.Services.AddSingleton<ConsultasMonitor>();
+    builder.Services.AddSingleton<RepositorioAlertas>();
+    builder.Services.AddSingleton<RepositorioReglas>();
+
+    var frontendUrl = Environment.GetEnvironmentVariable("FRONTEND_URL");
+    builder.Services.AddCors(o => o.AddDefaultPolicy(p =>
+    {
+        if (string.IsNullOrWhiteSpace(frontendUrl))
+            p.AllowAnyOrigin().AllowAnyHeader().WithMethods("GET");
+        else
+            p.WithOrigins(frontendUrl).AllowAnyHeader().WithMethods("GET");
+    }));
+
+    var app = builder.Build();
+
+    app.UseCors();
+    app.MapControllers();
+
+    app.MapGet("/salud", () => Results.Ok(new { estado = "ok" }));
+    app.MapGet("/health", () => Results.Ok(new { estado = "ok" }));
+
+    var puerto = Environment.GetEnvironmentVariable("PORT") ?? "5081";
+    app.Run($"http://0.0.0.0:{puerto}");
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
-app.MapControllers();
-
-app.Run();
+catch (Exception ex)
+{
+    Log.Fatal(ex, "La API del monitor terminó de forma inesperada");
+}
+finally
+{
+    await Log.CloseAndFlushAsync();
+}
