@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/WorldBankMonitor.Api/WorldBankMonitor.Api.csproj" />
+    <Project Path="src/WorldBankMonitor.Core/WorldBankMonitor.Core.csproj" />
+    <Project Path="src/WorldBankMonitor.Worker/WorldBankMonitor.Worker.csproj" />
+  </Folder>
+</Solution>

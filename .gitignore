@@ -1,0 +1,11 @@
+bin/
+obj/
+.vs/
+*.user
+.env
+.env.aiven
+logs/
+node_modules/
+.svelte-kit/
+dist/
+build/
