@@ -1,7 +1,9 @@
 using WorldBankMonitor.Core.Datos;
 using WorldBankMonitor.Core.Modelos;
 
-namespace WorldBankMonitor.Worker.Servicios;
+using Microsoft.Extensions.Logging;
+
+namespace WorldBankMonitor.Core.Reglas;
 
 // Evalúa cada regla activa contra las corridas del P1 y genera alertas.
 // Se llama una vez por ejecución del Worker.

@@ -1,0 +1,10 @@
+**/bin/
+**/obj/
+.git/
+.env
+.env.aiven
+logs/
+frontend/node_modules/
+frontend/dist/
+frontend/.svelte-kit/
+**/*.user

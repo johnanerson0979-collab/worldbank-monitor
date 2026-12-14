@@ -1,7 +1,7 @@
 using Serilog;
 using WorldBankMonitor.Core.Datos;
 using WorldBankMonitor.Worker;
-using WorldBankMonitor.Worker.Servicios;
+using WorldBankMonitor.Core.Reglas;
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()

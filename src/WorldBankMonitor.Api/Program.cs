@@ -1,5 +1,6 @@
 using Serilog;
 using WorldBankMonitor.Core.Datos;
+using WorldBankMonitor.Core.Reglas;
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
@@ -17,6 +18,8 @@ try
     builder.Services.AddSingleton<ConsultasMonitor>();
     builder.Services.AddSingleton<RepositorioAlertas>();
     builder.Services.AddSingleton<RepositorioReglas>();
+    builder.Services.AddSingleton<RepositorioCorridas>();
+    builder.Services.AddTransient<MotorReglas>();
 
     var frontendUrl = Environment.GetEnvironmentVariable("FRONTEND_URL");
     builder.Services.AddCors(o => o.AddDefaultPolicy(p =>

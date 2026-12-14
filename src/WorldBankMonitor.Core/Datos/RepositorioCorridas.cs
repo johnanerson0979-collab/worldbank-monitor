@@ -48,7 +48,7 @@ public class RepositorioCorridas
             FROM (
                 SELECT duracion_segundos, filas_cargadas
                 FROM corridas_auditoria
-                WHERE id < @corridaId
+                WHERE id < @corridaId AND estado = 'EXITOSA'
                 ORDER BY id DESC
                 LIMIT @ventana
             ) t;";

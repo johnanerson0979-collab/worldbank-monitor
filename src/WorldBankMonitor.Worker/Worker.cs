@@ -1,4 +1,4 @@
-using WorldBankMonitor.Worker.Servicios;
+using WorldBankMonitor.Core.Reglas;
 
 namespace WorldBankMonitor.Worker;
 
